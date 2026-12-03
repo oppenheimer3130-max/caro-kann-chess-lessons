@@ -1,0 +1,290 @@
+Sure—here’s a self-contained HTML lesson with interactive opening lines and a short quiz. Save it as `caro-kann.html` and open it in a browser.
+
+````html name=caro-kann.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn the Caro-Kann Defense</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231d;
+      --muted: #53645a;
+      --paper: #f6f5ee;
+      --green: #245c43;
+      --pale-green: #e4eee6;
+      --gold: #f2c66d;
+      --card: #fffefa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    header {
+      padding: 48px 20px;
+      color: white;
+      text-align: center;
+      background: linear-gradient(135deg, #173b2c, #347354);
+    }
+
+    header .eyebrow {
+      margin: 0 0 8px;
+      color: #d3e6d6;
+      font-size: .85rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    header p:last-child {
+      max-width: 650px;
+      margin: 16px auto 0;
+      color: #eef7ef;
+    }
+
+    main {
+      width: min(960px, calc(100% - 32px));
+      margin: 30px auto 64px;
+    }
+
+    section, .card {
+      margin: 18px 0;
+      padding: 24px;
+      border: 1px solid #e1e4d9;
+      border-radius: 16px;
+      background: var(--card);
+      box-shadow: 0 5px 18px #2034260a;
+    }
+
+    h2 { margin-top: 0; }
+
+    .starter {
+      display: inline-block;
+      margin: 4px 0 12px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      background: var(--pale-green);
+      color: var(--green);
+      font: 700 1.05rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .principle {
+      padding: 15px;
+      border-radius: 12px;
+      background: #f4f6ef;
+    }
+
+    .principle strong { display: block; color: var(--green); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
+      color: var(--ink);
+      background: #e9ece4;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { filter: brightness(.96); }
+
+    button[aria-selected="true"] {
+      background: var(--green);
+      color: white;
+    }
+
+    .line {
+      padding: 15px;
+      border-left: 4px solid var(--gold);
+      border-radius: 5px;
+      background: #fbf7e9;
+      font: 700 1rem/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .note { color: var(--muted); }
+
+    .quiz-question {
+      margin: 0 0 12px;
+      font-weight: 700;
+    }
+
+    .answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #feedback {
+      min-height: 1.6em;
+      margin: 12px 0 0;
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 520px) {
+      section, .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">A beginner-friendly chess lesson</p>
+    <h1>The Caro-Kann Defense</h1>
+    <p>Learn Black’s solid answer to 1.e4, explore four common White setups, and test what you remember.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. The starting idea</h2>
+      <p>The Caro-Kann begins when Black answers White’s king-pawn opening with a supporting pawn move:</p>
+      <div class="starter">1. e4 c6 2. d4 d5</div>
+      <p>Black prepares to challenge White’s center with …d5. Compared with some other defenses, the Caro-Kann often gives Black a sturdy position and a clear plan for developing the light-squared bishop.</p>
+
+      <div class="principles">
+        <div class="principle"><strong>Challenge the center</strong>Play …d5 and contest White’s central pawns.</div>
+        <div class="principle"><strong>Develop patiently</strong>Bring out your pieces before launching an attack.</div>
+        <div class="principle"><strong>Know the structure</strong>Many lines give Black a solid but slightly cramped position.</div>
+      </div>
+      <p class="note">Move notation uses standard chess algebraic notation. These are sample opening lines, not forced sequences—your opponent can choose different moves.</p>
+    </section>
+
+    <section>
+      <h2>2. Choose a variation</h2>
+      <p>After <strong>1.e4 c6 2.d4 d5</strong>, White has several popular ways to continue:</p>
+
+      <div class="tabs" role="tablist" aria-label="Caro-Kann variations">
+        <button role="tab" aria-selected="true" data-line="classical">Classical</button>
+        <button role="tab" aria-selected="false" data-line="advance">Advance</button>
+        <button role="tab" aria-selected="false" data-line="exchange">Exchange</button>
+        <button role="tab" aria-selected="false" data-line="panov">Panov Attack</button>
+      </div>
+
+      <article id="variation" aria-live="polite">
+        <h3 id="variation-title">Classical Variation</h3>
+        <div class="line" id="variation-line"></div>
+        <p id="variation-description"></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>3. A simple study plan</h2>
+      <ol>
+        <li>Memorize the starting moves: <strong>1.e4 c6 2.d4 d5</strong>.</li>
+        <li>Learn the plans behind the moves, not just the move order.</li>
+        <li>Pick one main line to study first—Classical is a good starting point.</li>
+        <li>Practice the position against a friend or a chess program, then review where your pieces belong.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>4. Quick quiz</h2>
+      <p class="quiz-question">What is Black’s first move in the Caro-Kann Defense?</p>
+      <div class="answers">
+        <button data-answer="wrong">1… e5</button>
+        <button data-answer="right">1… c6</button>
+        <button data-answer="wrong">1… Nf6</button>
+      </div>
+      <p id="feedback" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    Keep practicing—and enjoy the game!
+  </footer>
+
+  <script>
+    const variations = {
+      classical: {
+        title: "Classical Variation",
+        line: "1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 5. Ng3 Bg6",
+        description: "White develops the knight and Black captures on e4. Black develops the light-squared bishop outside the pawn chain, a key Caro-Kann idea."
+      },
+      advance: {
+        title: "Advance Variation",
+        line: "1. e4 c6 2. d4 d5 3. e5 Bf5 4. Nf3 e6 5. Be2 c5",
+        description: "White pushes the e-pawn to gain space. Black develops the bishop before …e6, then challenges White’s center with …c5."
+      },
+      exchange: {
+        title: "Exchange Variation",
+        line: "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3 Nc6 5. c3 Nf6",
+        description: "White exchanges pawns early, creating a more open and often symmetrical position. Both sides develop naturally and compete for central squares."
+      },
+      panov: {
+        title: "Panov Attack",
+        line: "1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6",
+        description: "White follows the exchange with c4 to challenge Black’s center. This can lead to an isolated queen’s pawn position and active piece play."
+      }
+    };
+
+    const title = document.querySelector("#variation-title");
+    const line = document.querySelector("#variation-line");
+    const description = document.querySelector("#variation-description");
+
+    function showVariation(name) {
+      const variation = variations[name];
+      title.textContent = variation.title;
+      line.textContent = variation.line;
+      description.textContent = variation.description;
+      document.querySelectorAll('[role="tab"]').forEach(button => {
+        button.setAttribute("aria-selected", button.dataset.line === name);
+      });
+    }
+
+    document.querySelectorAll('[role="tab"]').forEach(button => {
+      button.addEventListener("click", () => showVariation(button.dataset.line));
+    });
+
+    document.querySelectorAll("[data-answer]").forEach(button => {
+      button.addEventListener("click", () => {
+        const feedback = document.querySelector("#feedback");
+        if (button.dataset.answer === "right") {
+          feedback.textContent = "Correct! The Caro-Kann starts with 1.e4 c6.";
+          feedback.style.color = "#245c43";
+        } else {
+          feedback.textContent = "Not quite. Black begins with 1…c6.";
+          feedback.style.color = "#9b3b2e";
+        }
+      });
+    });
+
+    showVariation("classical");
+  </script>
+</body>
+</html>
+```
